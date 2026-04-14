@@ -1,0 +1,8 @@
+parameters:
+  streetlightId:
+    $ref: ../components/parameters/streetlightId.yaml
+publish:
+  traits:
+    - $ref: ../components/operationTraits/kafka.yaml
+  message:
+    $ref: ../components/messages/turnOnOff.yaml

@@ -1,0 +1,39 @@
+messageId: lightMeasured Message ID
+name: lightMeasured
+title: Light measured
+summary: Inform about environmental lighting conditions for a particular streetlight.
+contentType: application/json
+correlationId:
+  $ref: ../correlationIds/sentAtCorrelator.yaml
+externalDocs:
+  url: https://www.asyncapi.com/
+traits:
+  - $ref: ../messageTraits/commonHeaders.yaml
+payload:
+  $ref: ../schemas/lightMeasuredPayload.yaml
+bindings:
+  mqtt:
+    bindingVersion: 0.1.0
+examples:
+  - headers:
+      my-app-header: 12
+    payload:
+      lumens: 1
+      sentAt: '2020-01-31T13:24:53Z'
+  - headers:
+      my-app-header: 13
+  - payload:
+      lumens: 3
+      sentAt: '2020-10-31T13:24:53Z'
+x-schema-extensions-as-object:
+  type: object
+  properties:
+    prop1:
+      type: string
+    prop2:
+      type: integer
+      minimum: 0
+x-schema-extensions-as-primitive: dummy
+x-schema-extensions-as-array:
+  - item1
+  - item2

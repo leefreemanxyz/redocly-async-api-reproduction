@@ -1,0 +1,38 @@
+x-security:
+  $ref: '#/components/securitySchemes/supportedOauthFlows/flows/clientCredentials'
+description: The topic on which measured values may be produced and consumed.
+parameters:
+  streetlightId:
+    $ref: ../components/parameters/streetlightId.yaml
+servers:
+  - production
+  - dommy-kafka
+subscribe:
+  summary: >-
+    Receive information about environmental lighting conditions of a particular
+    streetlight.
+  operationId: receiveLightMeasurement
+  externalDocs:
+    description: Find more info here
+    url: https://example.com
+  traits:
+    - $ref: ../components/operationTraits/kafka.yaml
+  message:
+    $ref: ../components/messages/lightMeasured.yaml
+  bindings:
+    mqtt:
+      qos: 1
+      bindingVersion: 0.1.0
+    http:
+      type: request
+      method: GET
+      query:
+        type: object
+        required:
+          - companyId
+        properties:
+          companyId:
+            type: number
+            minimum: 1
+            description: The Id of the company.
+        additionalProperties: false

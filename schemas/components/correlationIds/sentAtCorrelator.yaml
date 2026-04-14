@@ -1,0 +1,2 @@
+description: Data from message payload used as correlation ID
+location: $message.payload#/sentAt

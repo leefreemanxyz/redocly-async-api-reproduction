@@ -1,0 +1,49 @@
+type: object
+properties:
+  lumens:
+    type: integer
+    description: Light intensity measured in lumens.
+    writeOnly: true
+    oneOf:
+      - minimum: 0
+        maximum: 5
+      - minimum: 10
+        maximum: 20
+    externalDocs:
+      url: https://www.asyncapi.com/
+  sentAt:
+    $ref: ./sentAt.yaml
+  ifElseThen:
+    type: integer
+    minimum: 1
+    maximum: 1000
+    if:
+      minimum: 100
+    then:
+      multipleOf: 100
+    else:
+      if:
+        minimum: 10
+      then:
+        multipleOf: 10
+  dependencies:
+    $ref: ./dependenciesObject.yaml
+  anySchema: true
+  cannotBeDefined: false
+  restrictedAny:
+    minimum: 1
+    maximum: 1000
+required:
+  - lumens
+x-schema-extensions-as-object:
+  type: object
+  properties:
+    prop1:
+      type: string
+    prop2:
+      type: integer
+      minimum: 0
+x-schema-extensions-as-primitive: dummy
+x-schema-extensions-as-array:
+  - item1
+  - item2

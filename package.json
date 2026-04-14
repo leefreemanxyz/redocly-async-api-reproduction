@@ -1,0 +1,17 @@
+{
+  "name": "redocly-async-api-reproduction",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "split": "redocly split ./src/async-api.yaml --outDir=schemas",
+    "bundle":"redocly bundle ./schemas/asyncapi.yaml --output bundled.yaml"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@redocly/cli": "^2.27.0"
+  }
+}

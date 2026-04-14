@@ -1,0 +1,26 @@
+name: dimLight
+title: Dim light
+summary: Command a particular streetlight to dim the lights.
+correlationId:
+  $ref: ../correlationIds/sentAtCorrelator.yaml
+externalDocs:
+  url: https://www.asyncapi.com/
+tags:
+  - name: oparation-tag1
+    externalDocs:
+      description: External docs description 1
+      url: https://www.asyncapi.com/
+  - name: oparation-tag2
+    description: Description 2
+    externalDocs:
+      url: https://www.asyncapi.com/
+  - name: oparation-tag3
+  - name: oparation-tag4
+    description: Description 4
+  - name: oparation-tag5
+    externalDocs:
+      url: https://www.asyncapi.com/
+traits:
+  - $ref: ../messageTraits/commonHeaders.yaml
+payload:
+  $ref: ../schemas/dimLightPayload.yaml

@@ -1,0 +1,20 @@
+type: object
+properties:
+  percentage:
+    type: integer
+    description: Percentage to which the light should be dimmed to.
+    minimum: 0
+    maximum: 100
+    readOnly: true
+  sentAt:
+    $ref: ./sentAt.yaml
+  key:
+    type: integer
+    not:
+      minimum: 3
+patternProperties:
+  ^S_:
+    type: string
+  ^I_:
+    type: integer
+additionalProperties: false

@@ -1,0 +1,18 @@
+parameters:
+  streetlightId:
+    $ref: ../components/parameters/streetlightId.yaml
+servers:
+  - production
+  - dummy-amqp
+publish:
+  operationId: turnOn
+  security:
+    - supportedOauthFlows:
+        - streetlights:on
+  externalDocs:
+    description: Find more info here
+    url: https://example.com
+  traits:
+    - $ref: ../components/operationTraits/kafka.yaml
+  message:
+    $ref: ../components/messages/turnOnOff.yaml

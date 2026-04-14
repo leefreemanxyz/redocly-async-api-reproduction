@@ -1,0 +1,3 @@
+anyOf:
+  - $ref: ./objectWithKey.yaml
+  - $ref: ./objectWithKey2.yaml

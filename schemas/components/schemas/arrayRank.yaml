@@ -1,0 +1,6 @@
+type: object
+properties:
+  valueRank:
+    $ref: ./arrayValueRank.yaml
+  arrayDimensions:
+    $ref: ./arrayArrayDimensions.yaml

@@ -1,0 +1,8 @@
+title: Turn on/off
+summary: Command a particular streetlight to turn the lights on or off.
+payload:
+  $ref: ../schemas/turnOnOffPayload.yaml
+headers:
+  type: object
+  properties:
+    $ref: ../schemas/streamHeaders.yaml

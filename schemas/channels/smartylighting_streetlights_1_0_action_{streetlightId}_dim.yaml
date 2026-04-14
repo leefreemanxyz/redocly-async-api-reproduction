@@ -1,0 +1,12 @@
+parameters:
+  streetlightId:
+    $ref: ../components/parameters/streetlightId.yaml
+servers:
+  - production
+  - dummy-amqp
+publish:
+  operationId: dimLight
+  traits:
+    - $ref: ../components/operationTraits/kafka.yaml
+  message:
+    $ref: ../components/messages/dimLight.yaml

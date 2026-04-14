@@ -1,0 +1,6 @@
+type: object
+propertyNames:
+  format: email
+properties:
+  key:
+    type: string
